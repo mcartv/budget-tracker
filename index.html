@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Tracker</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+
+<body class="theme-dark">
+
+  <!-- NAVIGATION -->
+  <nav class="navbar">
+    <h1 class="navbar-title">Budget Tracker</h1>
+    <button id="themeToggle" class="theme-toggle">🌙</button>
+  </nav>
+
+  <!-- MAIN CONTAINER -->
+  <main class="container">
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary-cards">
+      <div class="card income-card">
+        <p class="card-label">Income</p>
+        <p id="income" class="card-value">₱0</p>
+      </div>
+      <div class="card expense-card">
+        <p class="card-label">Expense</p>
+        <p id="expense" class="card-value">₱0</p>
+      </div>
+      <div class="card balance-card">
+        <p class="card-label">Balance</p>
+        <p id="balance" class="card-value">₱0</p>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT: Form Left, Transactions Right -->
+    <div class="main-content">
+
+      <!-- LEFT COLUMN: Form -->
+      <div class="left-column">
+        <form id="budget-form" class="transaction-form">
+          <input id="description" type="text" placeholder="Description" class="input-field">
+          <input id="amount" type="number" placeholder="Amount" class="input-field">
+          <select id="type" class="input-field">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button type="submit" class="submit-button">Add Transaction</button>
+        </form>
+      </div>
+
+      <!-- RIGHT COLUMN: Transactions -->
+      <div class="right-column">
+        <div class="transaction-list-container">
+          <ul id="transaction-list" class="transaction-list"></ul>
+        </div>
+        <div id="empty-state" class="empty-state">
+          <p>No transactions yet</p>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
